@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Registro Exitoso - Mandadito{% endblock %}
+
+{% block extra_head %}
+<style>
+    @keyframes checkmark {
+        0% {
+            stroke-dashoffset: 100;
+        }
+        100% {
+            stroke-dashoffset: 0;
+        }
+    }
+    
+    @keyframes scaleIn {
+        0% {
+            transform: scale(0);
+            opacity: 0;
+        }
+        50% {
+            transform: scale(1.1);
+        }
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+    
+    .success-icon {
+        animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .checkmark-path {
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+        animation: checkmark 0.5s ease-in-out 0.3s forwards;
+    }
+    
+    .card-success {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+    
+    @media (max-width: 640px) {
+        .card-success {
+            border-radius: 16px;
+        }
+    }
+    
+    .app-badge {
+        transition: all 0.3s ease;
+    }
+    
+    .app-badge:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .step-item {
+        padding-left: 2rem;
+        position: relative;
+    }
+    
+    .step-item::before {
+        content: '';
+        position: absolute;
+        left: 0.625rem;
+        top: 0.375rem;
+        width: 0.5rem;
+        height: 0.5rem;
+        background: #1C49C0;
+        border-radius: 50%;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="card-success text-center p-8 sm:p-12">
+    <!-- Success Icon -->
+    <div class="mb-8">
+        <div class="success-icon mx-auto w-24 h-24 bg-green-100 rounded-full flex items-center justify-center">
+            <svg class="w-16 h-16" viewBox="0 0 52 52">
+                <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none" stroke="#10B981" stroke-width="2"/>
+                <path class="checkmark-path" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" d="M14 27l7.5 7.5L38 18"/>
+            </svg>
+        </div>
+    </div>
+    
+    <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-3">
+        ¡Registro Exitoso!
+    </h1>
+    
+    <p class="text-base sm:text-lg text-gray-600 mb-8">
+        Tu colmado ha sido registrado correctamente en Mandadito
+    </p>
+    
+    <!-- Next Steps -->
+    <div class="bg-blue-50 border-2 border-blue-100 rounded-2xl p-6 mb-8 text-left">
+        <h2 class="font-bold text-gray-800 mb-4 text-center sm:text-left">Próximos pasos:</h2>
+        <div class="space-y-3 text-gray-700 text-sm sm:text-base">
+            <div class="step-item">
+                Ve a la aplicación móvil <strong>Mandadito</strong>
+            </div>
+            <div class="step-item">
+                Inicia sesión con tu correo y contraseña
+            </div>
+            <div class="step-item">
+                Comienza a recibir pedidos de tus clientes
+            </div>
+        </div>
+    </div>
+    
+    <!-- Support Info -->
+    <div class="border-t-2 border-gray-100 pt-6 mb-6">
+        <p class="text-sm text-gray-600">
+            ¿Necesitas ayuda? Contáctanos en<br class="sm:hidden">
+            <a href="mailto:soporte@mandadito.com" class="text-primary hover:text-primaryLight font-semibold">
+                soporte@mandadito.com
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}

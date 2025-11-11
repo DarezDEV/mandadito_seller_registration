@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}">
+    <title>{% block title %}Mandadito{% endblock %}</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1C49C0',
+                        primaryLight: '#4A6FD9',
+                        secondary: '#5558A3',
+                        backgroundLight: '#FDFBFF',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @keyframes slideUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        .animate-slide-up {
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #E8EEFF 0%, #F0F4FF 50%, #FDFBFF 100%);
+            min-height: 100vh;
+        }
+        
+        .card-container {
+            width: 100%;
+            max-width: 32rem; /* 512px - equivalente a max-w-lg */
+        }
+    </style>
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="card-container animate-slide-up">
+        {% block content %}{% endblock %}
+    </div>
+    
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

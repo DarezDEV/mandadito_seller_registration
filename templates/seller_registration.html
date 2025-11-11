@@ -1,0 +1,359 @@
+{% extends "base.html" %}
+
+{% block title %}Registro de Vendedor - Mandadito{% endblock %}
+
+{% block extra_head %}
+<style>
+    .logo-container {
+        width: 80px;
+        height: 80px;
+        background: white;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(28, 73, 192, 0.15);
+    }
+    
+    .step-indicator {
+        transition: all 0.3s ease;
+    }
+    
+    .step-indicator.active {
+        background: linear-gradient(135deg, #1C49C0 0%, #4A6FD9 100%);
+    }
+    
+    .step-indicator.completed {
+        background: #10B981;
+    }
+    
+    input:focus, textarea:focus {
+        outline: none;
+        border-color: #4A6FD9;
+        box-shadow: 0 0 0 3px rgba(74, 111, 217, 0.1);
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #1C49C0 0%, #4A6FD9 100%);
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(28, 73, 192, 0.3);
+    }
+    
+    .btn-primary:active {
+        transform: translateY(0);
+    }
+    
+    .card-main {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+    
+    @media (max-width: 640px) {
+        .card-main {
+            border-radius: 16px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Logo y Encabezado -->
+<div class="text-center mb-6">
+    <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">Mandadito</h1>
+    <p class="text-sm text-gray-600">Registra tu colmado y comienza a vender</p>
+</div>
+
+<!-- Tarjeta Principal -->
+<div class="card-main">
+    <!-- Indicador de Pasos -->
+    <div class="bg-gray-50 px-4 sm:px-6 py-4">
+        <div class="flex items-center justify-between max-w-xs mx-auto">
+            <div class="flex flex-col items-center flex-1">
+                <div id="step1-indicator" class="step-indicator active w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold text-sm mb-2">
+                    1
+                </div>
+                <span class="text-xs text-gray-600 text-center">Tus Datos</span>
+            </div>
+            
+            <div class="flex-1 h-0.5 bg-gray-300 mx-2 mb-6" id="step-connector"></div>
+            
+            <div class="flex flex-col items-center flex-1">
+                <div id="step2-indicator" class="step-indicator w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-white font-semibold text-sm mb-2">
+                    2
+                </div>
+                <span class="text-xs text-gray-600 text-center">Tu Colmado</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenido del Formulario -->
+    <div class="p-6 sm:p-8">
+        <!-- Paso 1: Información Personal -->
+        <div id="step1-content">
+            <h2 class="text-xl font-bold text-gray-800 mb-6">Información Personal</h2>
+            
+            <form id="userForm" class="space-y-5">
+                <div>
+                    <label for="nombre" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Nombre Completo
+                    </label>
+                    <input type="text" id="nombre" name="nombre" required
+                           class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl transition-all"
+                           placeholder="Juan Pérez">
+                </div>
+                
+                <div>
+                    <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Correo Electrónico
+                    </label>
+                    <input type="email" id="email" name="email" required
+                           class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl transition-all"
+                           placeholder="juan@ejemplo.com">
+                </div>
+                
+                <div>
+                    <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Contraseña
+                    </label>
+                    <input type="password" id="password" name="password" required minlength="6"
+                           class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl transition-all"
+                           placeholder="Mínimo 6 caracteres">
+                    <p class="text-xs text-gray-500 mt-1.5">Mínimo 6 caracteres</p>
+                </div>
+                
+                <div id="user-error" class="hidden bg-red-50 border-2 border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm"></div>
+                
+                <button type="submit" 
+                        class="btn-primary w-full text-white font-semibold py-3.5 px-6 rounded-xl shadow-lg">
+                    Continuar →
+                </button>
+            </form>
+        </div>
+
+        <!-- Paso 2: Información del Colmado -->
+        <div id="step2-content" class="hidden">
+            <h2 class="text-xl font-bold text-gray-800 mb-6">Información del Colmado</h2>
+            
+            <form id="storeForm" class="space-y-5">
+                <div>
+                    <label for="store-name" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Nombre del Colmado
+                    </label>
+                    <input type="text" id="store-name" name="name" required
+                           class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl transition-all"
+                           placeholder="Colmado El Buen Precio">
+                </div>
+                
+                <div>
+                    <label for="address" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Dirección
+                    </label>
+                    <textarea id="address" name="address" required rows="3"
+                              class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl transition-all resize-none"
+                              placeholder="Calle Principal #123, Sector Los Mina"></textarea>
+                </div>
+                
+                <div>
+                    <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Teléfono
+                    </label>
+                    <input type="tel" id="phone" name="phone" required
+                           class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl transition-all"
+                           placeholder="809-555-1234">
+                </div>
+                
+                <div>
+                    <label for="description" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Descripción <span class="text-gray-400 font-normal">(Opcional)</span>
+                    </label>
+                    <textarea id="description" name="description" rows="3"
+                              class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl transition-all resize-none"
+                              placeholder="Describe tu colmado, productos que vendes, horarios..."></textarea>
+                </div>
+                
+                <div id="store-error" class="hidden bg-red-50 border-2 border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm"></div>
+                
+                <div class="flex gap-3">
+                    <button type="button" id="btn-back"
+                            class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3.5 px-6 rounded-xl transition-all">
+                        ← Volver
+                    </button>
+                    <button type="submit"
+                            class="btn-primary flex-1 text-white font-semibold py-3.5 px-6 rounded-xl shadow-lg">
+                        Registrar ✓
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" class="hidden text-center py-12">
+            <div class="inline-block animate-spin rounded-full h-16 w-16 border-4 border-gray-200 border-t-primary"></div>
+            <p class="mt-4 text-gray-600 font-medium">Procesando tu registro...</p>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="text-center mt-6 text-xs text-gray-500">
+    <p>Al registrarte, aceptas nuestros términos y condiciones</p>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    let sellerId = null;
+    
+    // Elements
+    const step1Content = document.getElementById('step1-content');
+    const step2Content = document.getElementById('step2-content');
+    const loading = document.getElementById('loading');
+    const step1Indicator = document.getElementById('step1-indicator');
+    const step2Indicator = document.getElementById('step2-indicator');
+    const stepConnector = document.getElementById('step-connector');
+    
+    // Switch to step 2
+    function goToStep2() {
+        step1Content.classList.add('hidden');
+        step2Content.classList.remove('hidden');
+        
+        step1Indicator.classList.remove('active');
+        step1Indicator.classList.add('completed');
+        step1Indicator.innerHTML = '✓';
+        
+        step2Indicator.classList.add('active');
+        stepConnector.classList.remove('bg-gray-300');
+        stepConnector.classList.add('bg-primary');
+        
+        step2Content.classList.add('animate-slide-up');
+    }
+    
+    // Switch to step 1
+    function goToStep1() {
+        step2Content.classList.add('hidden');
+        step1Content.classList.remove('hidden');
+        
+        step1Indicator.classList.add('active');
+        step1Indicator.classList.remove('completed');
+        step1Indicator.innerHTML = '1';
+        
+        step2Indicator.classList.remove('active');
+        stepConnector.classList.add('bg-gray-300');
+        stepConnector.classList.remove('bg-primary');
+    }
+    
+    // Show loading
+    function showLoading() {
+        step1Content.classList.add('hidden');
+        step2Content.classList.add('hidden');
+        loading.classList.remove('hidden');
+    }
+    
+    // Hide loading for step 1
+    function hideLoadingStep1() {
+        loading.classList.add('hidden');
+        step1Content.classList.remove('hidden');
+    }
+    
+    // Hide loading for step 2
+    function hideLoadingStep2() {
+        loading.classList.add('hidden');
+        step2Content.classList.remove('hidden');
+    }
+    
+    // User form submission
+    document.getElementById('userForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const nombre = document.getElementById('nombre').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        
+        const errorDiv = document.getElementById('user-error');
+        errorDiv.classList.add('hidden');
+        
+        showLoading();
+        
+        try {
+            const response = await fetch('/seller/register/user', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ nombre, email, password })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                sellerId = data.user_id;
+                goToStep2();
+            } else {
+                hideLoadingStep1();
+                errorDiv.textContent = data.message;
+                errorDiv.classList.remove('hidden');
+            }
+        } catch (error) {
+            hideLoadingStep1();
+            errorDiv.textContent = 'Error de conexión. Por favor intenta de nuevo.';
+            errorDiv.classList.remove('hidden');
+        }
+    });
+    
+    // Store form submission
+    document.getElementById('storeForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const name = document.getElementById('store-name').value;
+        const address = document.getElementById('address').value;
+        const phone = document.getElementById('phone').value;
+        const description = document.getElementById('description').value;
+        
+        const errorDiv = document.getElementById('store-error');
+        errorDiv.classList.add('hidden');
+        
+        showLoading();
+        
+        try {
+            const response = await fetch('/seller/register/colmado', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    seller_id: sellerId,
+                    name,
+                    address,
+                    phone,
+                    description
+                })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                window.location.href = '/seller/success';
+            } else {
+                hideLoadingStep2();
+                errorDiv.textContent = data.message;
+                errorDiv.classList.remove('hidden');
+            }
+        } catch (error) {
+            hideLoadingStep2();
+            errorDiv.textContent = 'Error de conexión. Por favor intenta de nuevo.';
+            errorDiv.classList.remove('hidden');
+        }
+    });
+    
+    // Back button
+    document.getElementById('btn-back').addEventListener('click', () => {
+        goToStep1();
+    });
+</script>
+{% endblock %}
